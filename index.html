@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lizcyy</title>
+  <meta name="description" content="lizcyy 的個人網站">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2317131a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f3e6cc' d='M7 5h12v5H7z'/%3E%3Cpath fill='%23f2b632' d='M13 10h6v4h-6z'/%3E%3Cpath fill='%23ee8524' d='M13 14h6v4h-6z'/%3E%3Cpath fill='%23e0452b' d='M13 18h6v4h-6z'/%3E%3Cpath fill='%23b02f3a' d='M6 22h20v5H6z'/%3E%3C/svg%3E">
+  <script>
+    // 畫面出現前先套用語言和深淺色，避免閃一下。第一次來預設英文
+    (function (d) {
+      var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var lang = new URLSearchParams(location.search).get('lang') || get('site-lang');
+      d.dataset.lang = lang === 'zh' ? 'zh' : 'en';
+      var theme = get('site-theme');
+      d.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+  <header>
+
+    <div class="bar">
+      <button id="theme" type="button" aria-label="Switch theme"></button>
+      <button id="lang" type="button">中文</button>
+    </div>
+
+    <figure class="cat">
+      <div class="banner" role="img" aria-label="灰色虎斑貓的像素圖 Pixel art of a grey tabby cat"></div>
+      <figcaption><span lang="zh-Hant">照片來源：小紅書 MO010101ON</span><span lang="en">Photo: MO010101ON on rednote</span></figcaption>
+    </figure>
+    <h1 aria-label="lizcyy"><span id="mark" aria-hidden="true">lizcyy</span></h1>
+
+    <dl class="rows">
+      <div><dt>Email</dt><dd><a href="mailto:shhsshhs135@gmail.com">shhsshhs135@gmail.com</a></dd></div>
+      <div><dt><span lang="zh-Hant">連結</span><span lang="en">Links</span></dt><dd><a href="https://github.com/lizcyy1028">GitHub</a><a href="https://www.instagram.com/lizcyy.__/">Instagram</a></dd></div>
+      <div><dt><span lang="zh-Hant">學校</span><span lang="en">School</span></dt><dd><span lang="zh-Hant">國立雲林科技大學 <span class="nb">資訊管理系</span><span class="nb">（人工智慧技優專班）</span></span><span lang="en">National Yunlin University of Science and Technology, Information Management (AI Talent Program)</span></dd></div>
+      <div><dt><span lang="zh-Hant">所在地</span><span lang="en">Based in</span></dt><dd><span lang="zh-Hant">高雄、雲林</span><span lang="en">Kaohsiung and Yunlin</span></dd></div>
+      <div><dt><span lang="zh-Hant">課餘</span><span lang="en">Off hours</span></dt><dd><span lang="zh-Hant">打羽毛球。ISFP，天蠍座。</span><span lang="en">Badminton. ISFP, Scorpio.</span></dd></div>
+    </dl>
+    <nav class="jump">
+      <a href="#projects"><span lang="zh-Hant">專案</span><span lang="en">Projects</span></a>
+      <a href="#awards"><span lang="zh-Hant">競賽</span><span lang="en">Awards</span></a>
+      <a href="#skills"><span lang="zh-Hant">技能</span><span lang="en">Skills</span></a>
+      <a href="#certs"><span lang="zh-Hant">證照</span><span lang="en">Certificates</span></a>
+    </nav>
+  </header>
+
+  <section id="projects">
+    <h2><span lang="zh-Hant">專案</span><span lang="en">Projects</span></h2>
+    <details>
+      <summary>
+        <b><span lang="zh-Hant">工業 4.0 <span class="nb">多模態馬達</span><span class="nb">預測性維護系統</span></span><span lang="en">Multimodal motor predictive maintenance</span></b>
+        <span class="toggle"><span class="more"><span lang="zh-Hant">更多</span><span lang="en">More</span></span><span class="less"><span lang="zh-Hant">收起</span><span lang="en">Close</span></span></span>
+        <span class="short"><span lang="zh-Hant">從聲音、振動、溫度和電流判斷馬達狀況，再由 LLM 寫出維修建議。</span><span lang="en">Judges motor health from sound, vibration, temperature and current, then has an LLM write the maintenance advice.</span></span>
+      </summary>
+      <div class="inside">
+        <p><span lang="zh-Hant">ESP32 收感測訊號，Raspberry Pi 5 加上 Hailo-8 加速晶片在現場直接推論，再由 LLM 寫出維修建議。</span><span lang="en">An ESP32 collects the sensor signals, a Raspberry Pi 5 with a Hailo-8 accelerator runs the models on the spot, and an LLM writes the maintenance advice.</span></p>
+        <figure><a href="images/bench.jpg"><img src="images/bench.jpg" width="1706" height="960" alt="四顆貼著 A 到 D 標籤的馬達測試台"></a></figure>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <b><span lang="zh-Hant">PM2.5 空氣品質預測模型</span><span lang="en">PM2.5 forecasting model</span></b>
+        <span class="toggle"><span class="more"><span lang="zh-Hant">更多</span><span lang="en">More</span></span><span class="less"><span lang="zh-Hant">收起</span><span lang="en">Close</span></span></span>
+        <span class="short"><span lang="zh-Hant">用 CMAQ 數據往後預測 72 小時。</span><span lang="en">Forecasts 72 hours ahead from CMAQ data.</span></span>
+      </summary>
+      <div class="inside">
+        <p><span lang="zh-Hant">用 CMAQ 的數據做時間序列分析，往後預測 72 小時。原本讓模型學偏差值（bias），後來改成直接學觀測值（obs），解決了活化函數碰到負值的問題，預測也更準。</span><span lang="en">Time-series work on CMAQ data, predicting 72 hours ahead. The model first learned the bias; I switched it to learn the observed value directly, which fixed the trouble the activation function had with negative values and made the forecast more accurate.</span></p>
+        <figure>
+          <a href="images/pm25-72h.png"><img class="plot" src="images/pm25-72h.png" width="809" height="291" alt="第 72 小時的 PM2.5 預測值與實際值折線圖"></a>
+          <figcaption><span lang="zh-Hant">第 72 小時的預測值（黃）和實際值（紫），前 500 筆樣本。</span><span lang="en">Prediction (yellow) and truth (purple) at hour 72, first 500 samples.</span></figcaption>
+        </figure>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <b><span lang="zh-Hant">四顆馬達的訊號擷取電路</span><span lang="en">Signal acquisition for four motors</span></b>
+        <span class="toggle"><span class="more"><span lang="zh-Hant">更多</span><span lang="en">More</span></span><span class="less"><span lang="zh-Hant">收起</span><span lang="en">Close</span></span></span>
+        <span class="short"><span lang="zh-Hant">24 路類比訊號切成 6 路，送進 AD7606。</span><span lang="en">Brings 24 analog channels down to six for an AD7606.</span></span>
+      </summary>
+      <div class="inside">
+        <p><span lang="zh-Hant">測試台的類比前端。四顆馬達、每顆六路訊號，用三顆 74HCT4052 把 24 路切成 6 路，經 OPA4350 緩衝後進 AD7606，再由 ESP32-S3 讀取。包含電路設計、板子佈局和焊接。</span><span lang="en">The analog side of the bench. Four motors with six signals each: three 74HCT4052 multiplexers bring 24 channels down to six, OPA4350 op-amps buffer them into an AD7606, and an ESP32-S3 reads the result. Covers circuit design, board layout and soldering.</span></p>
+        <figure>
+          <a href="images/circuit.jpg"><img class="plot" src="images/circuit.jpg" width="1284" height="816" alt="四顆馬達的訊號擷取電路圖"></a>
+          <figcaption><span lang="zh-Hant">左起：AD7606 與 ESP32-S3、四組馬達接頭、多工器、運算放大器。</span><span lang="en">Left to right: AD7606 and ESP32-S3, motor connectors, multiplexers, op-amps.</span></figcaption>
+        </figure>
+      </div>
+    </details>
+
+  </section>
+
+  <!-- 要新增一筆競賽：複製一行 <li> 改文字 -->
+  <section id="awards">
+    <h2><span lang="zh-Hant">競賽</span><span lang="en">Awards</span></h2>
+    <h3>2026</h3>
+    <ul class="awards">
+      <li class="win"><span><span lang="zh-Hant">第四十屆日本東京創新天才國際發明展暨發明競賽</span><span lang="en">40th World Genius Convention and Education Expo, Tokyo</span></span> <em class="gold"><span lang="zh-Hant">金牌</span><span lang="en">Gold medal</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">國立雲林科技大學 三實競賽</span><span lang="en">National Yunlin University of Science and Technology Sanshi Competition (projects, experiments, internships)</span></span> <em class="gold"><span lang="zh-Hant">金獎</span><span lang="en">Gold award</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">ITSA 生成式 AI 應用網頁設計競賽（試辦賽）</span><span lang="en">ITSA Generative AI Web Design Competition (pilot edition)</span></span> <em class="bronze"><span lang="zh-Hant">第三名</span><span lang="en">3rd place</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">第十一屆綠色生活創意設計大賽</span><span lang="en">11th Green Living Creative Design Competition</span></span> <em class="bronze"><span lang="zh-Hant">銅獎</span><span lang="en">Bronze award</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">第二十二屆全國電子設計創意競賽</span><span lang="en">22nd National Electronic Design Creativity Competition</span></span> <em class="prize"><span lang="zh-Hant">佳作</span><span lang="en">Honorable mention</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">第三十一屆大專校院資訊應用服務創新競賽（InnoServe）</span><span lang="en">31st International ICT Innovative Services Awards (InnoServe)</span></span> <em class="prize"><span lang="zh-Hant">佳作</span><span lang="en">Honorable mention</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">南投縣山城數位黑客松暨第四屆麥克松科技競賽</span><span lang="en">Nantou County Mountain City Digital Hackathon and 4th Makerthon</span></span> <em class="prize"><span lang="zh-Hant">佳作</span><span lang="en">Honorable mention</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">國立臺南大學 全國 AI 專題創意競賽</span><span lang="en">National University of Tainan: National AI Project Creativity Competition</span></span> <em class="prize"><span lang="zh-Hant">佳作</span><span lang="en">Honorable mention</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">AI CUP 2026 秋季賽 結合少樣本學習、資料生成與多模態視覺語言模型（VLM）之太陽能板瑕疵檢測與根因分析比賽</span><span lang="en">AI CUP 2026 Fall: Solar Panel Defect Detection and Root-Cause Analysis with Few-Shot Learning, Data Generation and Multimodal VLMs</span></span> <em class="prize"><span lang="zh-Hant">前標（77/385）</span><span lang="en">Top 20% (77/385)</span></em></li>
+      <li><span><span lang="zh-Hant">AI CUP 2026 秋季賽 圍棋棋力與風格預測<span class="nb">競賽—競賽二：</span>從圍棋棋譜預測玩家棋力等級</span><span lang="en">AI CUP 2026 Fall: Go Skill and Style Prediction, Contest 2: Player Rank Prediction from Game Records</span></span> <em><span lang="zh-Hant">排名 38/175</span><span lang="en">Rank 38/175</span></em></li>
+      <li><span><span lang="zh-Hant">教育部 跨域智慧晶片設計應用創新專題實作競賽</span><span lang="en">Ministry of Education Interdisciplinary SoC Innovative Project Contest</span></span> <em><span lang="zh-Hant">入圍決賽</span><span lang="en">Finalist</span></em></li>
+    </ul>
+    <h3>2025</h3>
+    <ul class="awards">
+      <li class="win"><span><span lang="zh-Hant">第三十九屆日本東京創新天才國際發明展暨發明競賽</span><span lang="en">39th World Genius Convention and Education Expo, Tokyo</span></span> <em class="gold"><span lang="zh-Hant">金牌</span><span lang="en">Gold medal</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">第三十九屆日本東京創新天才國際發明展暨發明競賽</span><span lang="en">39th World Genius Convention and Education Expo, Tokyo</span></span> <em class="prize"><span lang="zh-Hant">特別獎</span><span lang="en">Special award</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">國立雲林科技大學 三實競賽</span><span lang="en">National Yunlin University of Science and Technology Sanshi Competition (projects, experiments, internships)</span></span> <em class="gold"><span lang="zh-Hant">金獎</span><span lang="en">Gold award</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">教育部 智慧晶片系統應用創新專題實作競賽</span><span lang="en">Ministry of Education Intelligent SoC Innovative Project Contest</span></span> <em class="prize"><span lang="zh-Hant">佳作（第六名）</span><span lang="en">Honorable mention (6th)</span></em></li>
+      <li><span><span lang="zh-Hant">第二十五屆旺宏金矽獎 半導體設計與應用大賽</span><span lang="en">25th Macronix Golden Silicon Awards: Semiconductor Design and Application Contest</span></span> <em><span lang="zh-Hant">參賽</span><span lang="en">Participant</span></em></li>
+      <li><span><span lang="zh-Hant">總統盃黑客松（民眾票選 13 高）</span><span lang="en">Presidential Hackathon (Public Vote Top-13)</span></span> <em><span lang="zh-Hant">參賽</span><span lang="en">Participant</span></em></li>
+      <li><span><span lang="zh-Hant">第三十屆大專校院資訊應用服務創新競賽（InnoServe）</span><span lang="en">30th International ICT Innovative Services Awards (InnoServe)</span></span> <em><span lang="zh-Hant">入圍決賽</span><span lang="en">Finalist</span></em></li>
+      <li><span><span lang="zh-Hant">雲林縣政府<span class="nb">「青年做好事」</span>提案競賽</span><span lang="en">Yunlin County Government Youth Good-Deeds Proposal Competition</span></span> <em><span lang="zh-Hant">參賽</span><span lang="en">Participant</span></em></li>
+      <li><span><span lang="zh-Hant">國立彰化師範大學 全國大專院校產學創新實作競賽</span><span lang="en">National Changhua University of Education: National Intercollegiate Industry-Academia Innovation Competition</span></span> <em><span lang="zh-Hant">入圍決賽</span><span lang="en">Finalist</span></em></li>
+      <li><span><span lang="zh-Hant">第十屆綠色生活創意設計大賽</span><span lang="en">10th Green Living Creative Design Competition</span></span> <em><span lang="zh-Hant">參賽</span><span lang="en">Participant</span></em></li>
+    </ul>
+    <h3><span lang="zh-Hant">高中</span><span lang="en">High school</span></h3>
+    <ul class="awards">
+      <li class="win"><span><span lang="zh-Hant">校內科展 <span class="nb">電腦與資訊學科</span></span><span lang="en">School Science Fair: Computer &amp; Information Science</span> <time>2025</time></span> <em class="silver"><span lang="zh-Hant">第二名</span><span lang="en">2nd place</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">全國高級中等學校電機與電子群專題實作及創意競賽</span><span lang="en">National Senior High School Electrical and Electronics Group: Project and Creativity Competition</span> <time>2025</time></span> <em class="prize"><span lang="zh-Hant">複賽佳作</span><span lang="en">Semifinal mention</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">校內專題</span><span lang="en">School Project</span> <time>2025</time></span> <em class="prize"><span lang="zh-Hant">佳作</span><span lang="en">Honorable mention</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">高雄市第 63 屆中小學科學展覽會 工程學科(一)</span><span lang="en">63rd Science Fair for Elementary &amp; Secondary Schools in Kaohsiung: Engineering (I)</span> <time>2023</time></span> <em class="bronze"><span lang="zh-Hant">第三名</span><span lang="en">3rd place</span></em></li>
+      <li class="win"><span><span lang="zh-Hant">校內科展 工程學科(一)</span><span lang="en">School Science Fair: Engineering (I)</span> <time>2023</time></span> <em class="bronze"><span lang="zh-Hant">第三名</span><span lang="en">3rd place</span></em></li>
+      <li><span><span lang="zh-Hant">第 20 屆全國技術型高級中等學校學生團隊技術創造力培訓與競賽</span><span lang="en">20th National Vocational High School Student Team Technological Creativity Training and Competition</span></span> <em><span lang="zh-Hant">培訓</span><span lang="en">Training</span></em></li>
+      <li><span><span lang="zh-Hant">第 22 屆旺宏科學獎競賽活動</span><span lang="en">22nd Macronix Science Award Competition</span></span> <em><span lang="zh-Hant">參賽</span><span lang="en">Participant</span></em></li>
+    </ul>
+
+  </section>
+
+  <section id="skills">
+    <h2><span lang="zh-Hant">技能</span><span lang="en">Skills</span></h2>
+    <dl class="rows">
+      <div><dt><span lang="zh-Hant">電路與硬體</span><span lang="en">Hardware</span></dt><dd><span lang="zh-Hant">PCB 佈局、焊接組裝、ESP32、Raspberry Pi 5、感測器整合與資料擷取</span><span lang="en">PCB layout, soldering and assembly, ESP32, Raspberry Pi 5, sensor integration and data acquisition</span></dd></div>
+      <div><dt><span lang="zh-Hant">深度學習</span><span lang="en">Deep learning</span></dt><dd><span lang="zh-Hant">Python、PyTorch、時間序列預測（TCN、Transformer）、資料前處理、LLM 應用整合</span><span lang="en">Python, PyTorch, time-series forecasting (TCN, Transformer), data preprocessing, LLM integration</span></dd></div>
+      <div><dt><span lang="zh-Hant">網頁前端</span><span lang="en">Web</span></dt><dd><span lang="zh-Hant">HTML、CSS、JavaScript、響應式版面</span><span lang="en">HTML, CSS, JavaScript, responsive layout</span></dd></div>
+    </dl>
+
+  </section>
+
+  <section id="certs">
+    <h2><span lang="zh-Hant">證照</span><span lang="en">Certificates</span></h2>
+    <dl class="rows certs">
+      <div><dd><b><span lang="zh-Hant">技能檢定：數位電子</span><span lang="en">Skill Certification: Digital Electronics</span></b></dd><dd><span lang="zh-Hant">乙級</span><span lang="en">Class B</span></dd></div>
+      <div><dd><b><span lang="zh-Hant">技能檢定：工業電子</span><span lang="en">Skill Certification: Industrial Electronics</span></b></dd><dd><span lang="zh-Hant">丙級</span><span lang="en">Class C</span></dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <span>© 2026 lizcyy</span>
+  </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="snow.js"></script>
+</body>
+</html>
