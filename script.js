@@ -35,6 +35,9 @@ systemDark.addEventListener('change', () => {   // 沒有自己選過的人，�
 });
 refresh();
 
+// 「其他參賽」後面的數字自己算，增減競賽時會跟著變
+document.querySelectorAll('.rest').forEach(rest => rest.querySelector('b').append(` ${rest.querySelectorAll('li').length}`));
+
 // 中文沒有空格，瀏覽器會斷在詞的中間。先把名稱切成詞，中間放 <wbr>，只在詞和詞之間換行
 if (window.Intl && Intl.Segmenter) {
   const words = new Intl.Segmenter('zh-Hant', { granularity: 'word' });

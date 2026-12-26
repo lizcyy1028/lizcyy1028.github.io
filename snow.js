@@ -37,8 +37,8 @@
     sky.style.width = w * dot + 'px';
     sky.style.height = h * dot + 'px';
     const page = document.querySelector('.page').getBoundingClientRect();
-    left = (page.left - 10) / dot;
-    right = (page.right + 10) / dot;
+    left = (page.left - 22) / dot;
+    right = (page.right + 22) / dot;
     const count = Math.round(W * H / (small ? 780 : 620));   // 數字越小，雪越多
     while (flakes.length < count) flakes.push(flake(true));
     flakes.length = count;
@@ -68,7 +68,6 @@
   /* ---------- 積雪：貼在東西的上緣，大約 12 秒積到最高 ---------- */
   const piles = [];
   const begin = performance.now() + 1600;   // 等大字的開場動畫結束再開始積
-  let level = 0;                            // 0 還沒積，4 最高
 
   // 寬度會因為切換語言、字型載入、視窗大小而改變，變了就重新排一次
   const watch = new ResizeObserver(list => list.forEach(({ target }) => shape(piles.find(p => p.canvas === target))));
@@ -79,7 +78,7 @@
     canvas.setAttribute('aria-hidden', 'true');
     Object.assign(canvas.style, place);
     host.append(canvas);
-    piles.push({ canvas, a: rnd(0, 6.3), b: rnd(0, 6.3), columns: [] });
+    piles.push({ canvas, a: rnd(0, 6.3), b: rnd(0, 6.3), columns: [], from: begin, level: 0 });   // level：0 還沒積，4 最高
     watch.observe(canvas);
   }
 
@@ -99,18 +98,18 @@
   function paint(p) {
     const c = p.canvas.getContext('2d');
     c.clearRect(0, 0, p.canvas.width, 6);
-    if (!level) return;
+    if (!p.level) return;
     c.fillStyle = color.pile;
     p.columns.forEach(({ top, drip }, i) => {
-      const h = Math.min(top, level);
-      c.fillRect(i, 5 - h, 1, h + (drip && level > 2 ? 1 : 0));
+      const h = Math.min(top, p.level);
+      c.fillRect(i, 5 - h, 1, h + (drip && p.level > 2 ? 1 : 0));
     });
   }
 
-  function setLevel(n) {
-    if (n === level) return;
-    level = n;
-    piles.forEach(paint);
+  function setLevel(p, n) {
+    if (n === p.level) return;
+    p.level = n;
+    paint(p);
   }
 
   document.querySelectorAll('.banner, .led, .jump a, h2').forEach(el => addPile(el, { left: 0, width: '100%', bottom: 'calc(100% - 3px)' }));
@@ -119,17 +118,59 @@
    [1.696, 1.823, .353], [2.05, 2.177, .353], [2.299, 2.426, .353], [2.653, 2.779, .353]].forEach(([a, b, y]) =>
     addPile(document.querySelector('h1'), { left: a + 'em', width: b - a + 'em', top: `calc(${y}em - 15px)` }));
 
+  /* ---------- 點貓咪：帽子抖一下，上面的雪掉下來，再慢慢積回去 ---------- */
+  const banner = document.querySelector('.banner');
+  const dust = document.createElement('canvas');
+  dust.className = 'dust';
+  dust.setAttribute('aria-hidden', 'true');
+  const UP = 72;   // 照片上緣再往上幾點，是帽子的高度
+  let bits = [];
+
+  banner.addEventListener('click', () => {
+    if (calm.matches) return;
+    const w = dust.width = Math.ceil(banner.clientWidth / 3), h = dust.height = UP + 110;
+    Object.assign(dust.style, { left: 0, top: -UP * 3 + 'px', width: w * 3 + 'px', height: h * 3 + 'px' });
+    banner.append(dust);
+    for (let i = 0; i < 90; i++) {
+      const x = rnd(.08, .92);   // 帽子是斜的，愈靠兩邊的雪愈低
+      bits.push({ x: x * w, y: UP - rnd(0, 1) * 55 * Math.sin(x * Math.PI), vx: rnd(-.5, .5), vy: rnd(-1.4, .2), big: Math.random() < .3 });
+    }
+    banner.classList.remove('shake');
+    void banner.offsetWidth;   // 連續點的時候，動畫才會重來
+    banner.classList.add('shake');
+    const pile = piles.find(p => p.canvas.parentNode === banner);
+    pile.from = performance.now() + 1200;
+  });
+
+  function shed(step) {
+    if (!bits.length) return;
+    const c = dust.getContext('2d');
+    c.clearRect(0, 0, dust.width, dust.height);
+    c.fillStyle = color.pile;
+    bits = bits.filter(b => {
+      b.vy = Math.min(2.6, b.vy + .16 * step);
+      b.x += b.vx * step;
+      b.y += b.vy * step;
+      const s = b.big ? 2 : 1;
+      c.fillRect(Math.round(b.x), Math.round(b.y), s, s);
+      return b.y < dust.height;
+    });
+    if (!bits.length) dust.remove();
+  }
+
   /* ---------- 開始 ---------- */
   let last = 0, id;
   const next = () => { cancelAnimationFrame(id); id = requestAnimationFrame(tick); };
 
   function tick(t) {
-    if (calm.matches) { setLevel(4); draw(); return; }
+    if (calm.matches) { piles.forEach(p => setLevel(p, 4)); draw(); return; }
     next();
     if (t - last < 32) return;   // 一秒大約 30 格就夠，比較省電；切到別的分頁時瀏覽器會自動暫停
-    fall(t, Math.min(3, (t - last) / 33));
+    const step = Math.min(3, (t - last) / 33);
+    fall(t, step);
     draw();
-    setLevel(Math.max(0, Math.min(4, Math.floor((t - begin) / 3500) + 1)));
+    shed(step);
+    piles.forEach(p => setLevel(p, Math.max(0, Math.min(4, Math.floor((t - p.from) / 3500) + 1))));
     last = t;
   }
 

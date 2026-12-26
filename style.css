@@ -37,7 +37,7 @@ html[data-lang="zh"] [lang="en"] { display: none; }
 /* ---------- 基本 ---------- */
 /* 內文是俐方體 11 號。page 檔只裝這一頁用到的字，開得快；
    之後新增的字如果不在裡面，瀏覽器會自動再抓完整的檔 */
-@font-face { font-family: "Cubic 11 Page"; src: url(fonts/cubic-11-page.woff2?v=e9e9ac8e) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cubic 11 Page"; src: url(fonts/cubic-11-page.woff2?v=04f319eb) format("woff2"); font-display: swap; }
 @font-face { font-family: "Cubic 11"; src: url(fonts/cubic-11.woff2?v=d28e9284) format("woff2"); font-display: swap; }
 /* 大字 lizcyy 是 Pixelify Sans */
 @font-face { font-family: "Pixelify Word"; src: url(fonts/pixelify-sans.woff2?v=68e6c9ea) format("woff2"); font-display: block; }
@@ -89,6 +89,9 @@ header { padding-bottom: 48px; }
   .banner:hover::after { opacity: 1; }
 }
 
+/* 偶爾眨眼：蓋上一張只有眼皮的圖 */
+.lids { position: absolute; inset: 0; background: url(images/cat-blink.png?v=4cbbd54a) center / 660px 205px no-repeat; opacity: 0; animation: blink 9s steps(1) 3s infinite; }
+@keyframes blink { 0%, 47%, 50.4% { opacity: 1; } 1.7%, 48.6%, 52%, 100% { opacity: 0; } }   /* 9 秒一輪：眨一下，中間再連眨兩下 */
 /* 照片來源的小字，放在照片右下角和大字中間的空白 */
 .cat { position: relative; }
 .cat figcaption { position: absolute; z-index: 1; top: 100%; right: 0; margin-top: 6px; font-family: "Fusion Pixel 8", "Cubic 11 Page", "Cubic 11", sans-serif; font-size: var(--small); line-height: 1.2; white-space: nowrap; }
@@ -113,7 +116,7 @@ h1 + .rows, .lead + .rows { margin-top: 32px; }
 .rows a + a { margin-left: 1em; }
 html[data-lang="en"] .rows:not(.certs) div { grid-template-columns: 9em minmax(0, 1fr); }
 
-.jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+.jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }   /* 上面留位置給積雪 */
 .jump a { padding: 11px 4px; text-align: center; text-decoration: none; color: var(--on); background: var(--a); }
 .jump a:hover { background: var(--ink); color: var(--bg); }
 
@@ -127,14 +130,25 @@ h2 { width: fit-content; margin: 0 0 18px; padding: 4px 14px; font-size: calc(va
 
 /* ---------- 專案（點開看細節） ---------- */
 details { border-top: 1px solid var(--line); }
-details:last-of-type { border-bottom: 1px solid var(--line); }
-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 15px 0; list-style: none; cursor: pointer; }
+#projects details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { display: grid; grid-template-columns: 144px minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 4px 20px; padding: 18px 0; list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
-summary .short { grid-column: 1; color: var(--soft); text-wrap: pretty; }
-summary .toggle { grid-column: 2; grid-row: 1; color: var(--soft); }
-summary:hover .toggle { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
-details .less, details[open] .more { display: none; }
-details[open] .less { display: inline; }
+summary .pic { --w: 144px; grid-row: 1 / 3; width: var(--w); height: calc(var(--w) * 2 / 3); background: 0 0 / 400% 100% no-repeat; image-rendering: pixelated; }   /* 一張圖裡有 4 格，滑鼠移上去才會動 */
+summary:hover .pic, details[open] > summary .pic { animation: play .7s steps(4) infinite; }
+@keyframes play { to { background-position-x: calc(var(--w) * -4); } }
+.pic.motor { background-image: url(images/i-motor.png?v=47d8c900); }
+.pic.pm25 { background-image: url(images/i-pm25.png?v=be143b29); }
+.pic.board { background-image: url(images/i-board.png?v=65919d58); }
+summary .short { grid-column: 2 / 4; color: var(--soft); text-wrap: pretty; }
+/* 「更多」：像素外框和箭頭，打開時箭頭朝上 */
+.toggle { --box: var(--a); grid-column: 3; grid-row: 1; align-self: start; display: flex; align-items: center; gap: 8px; margin: 2px; padding: 0 9px; line-height: 1.55; white-space: nowrap; box-shadow: 0 -2px var(--box), 0 2px var(--box), -2px 0 var(--box), 2px 0 var(--box); }
+.toggle::after { content: ""; width: 10px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%); }
+details[open] > summary .toggle::after { transform: scaleY(-1); }
+details > summary:hover .toggle { background: var(--a); color: var(--on); }
+.less, details[open] > summary .more { display: none; }
+details[open] > summary .less { display: inline; }
+details[open] > :not(summary) { animation: unfold .3s steps(6); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-12px); } }
 .inside { padding: 4px 0 30px; }
 .inside img { width: 100%; margin-top: 20px; }
 .inside .plot { background: #fff; }
@@ -142,58 +156,167 @@ figcaption { margin-top: 10px; color: var(--soft); }
 
 /* ---------- 競賽 ----------
    得獎的 <li> 加 class="win"，獎項的 <em> 加 gold / silver / bronze / prize */
-h3 { font: inherit; color: var(--soft); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.awards + h3 { margin-top: 36px; }
-.awards { padding-top: 6px; }
-.awards li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 7px 0; color: var(--soft); }
+/* 左邊是年份，右邊一行一個比賽，前面的小獎牌看 <li> 的 class */
+.year { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.year:last-of-type { border-bottom: 1px solid var(--line); }
+h3 { font-size: calc(var(--text) * 2); font-weight: 400; line-height: 1.1; }
+.awards li { display: grid; grid-template-columns: 13px minmax(0, 1fr) auto; gap: 0 14px; padding: 6px 0; color: var(--soft); }
+.awards li::before { content: ""; height: 19px; margin-top: 5px; margin-top: calc((1lh - 19px) / 2); background: var(--medal) 0 0 / 13px 19px no-repeat; image-rendering: pixelated; }
+.awards .win > span { color: var(--ink); }
 .awards li > span { text-wrap: balance; }   /* 名稱換行時不要只剩一個字 */
-.awards em { flex: none; font-style: normal; text-align: right; }
-.awards .win { color: var(--ink); }
-.awards .win em { min-width: 5.4em; padding: 1px 10px; text-align: center; color: var(--on); }
-.awards .gold { background: var(--gold); }
-.awards .silver { background: var(--silver); }
-.awards .bronze { background: var(--bronze); }
-.awards .prize { background: var(--prize); }
+.awards em { font-style: normal; text-align: right; }
 .awards time { margin-left: .6em; color: var(--soft); }
+.gold { --medal: url(images/medal-gold.png?v=2e741f59); }
+.silver { --medal: url(images/medal-silver.png?v=b4fed14a); }
+.bronze { --medal: url(images/medal-bronze.png?v=ca546ef0); }
+.prize { --medal: url(images/medal-prize.png?v=aad08f62); }
+.special { --medal: url(images/medal-special.png?v=128fe471); }
+
+/* 得獎的字：上亮下暗三層色塊，跟最上面的大字同一種做法。金銀銅和特別獎連名稱一起上色，金牌還會閃一下 */
+.gold { --hi: #b97a10; --mid: #9a600a; --lo: #744309; }
+.silver { --hi: #7d8591; --mid: #646d7a; --lo: #4b4754; }
+.bronze { --hi: #c26a30; --mid: #a5532a; --lo: #7a3a1a; }
+.special { --hi: #d1497f; --mid: #b0305f; --lo: #8a1f49; }
+.prize { --hi: #1f8a93; --mid: #17757d; --lo: #0f5a61; }
+html[data-theme="dark"] .gold { --hi: #ffe9a0; --mid: #f7c234; --lo: #ec9a2a; }
+html[data-theme="dark"] .silver { --hi: #ffffff; --mid: #cfd3da; --lo: #98a0ab; }
+html[data-theme="dark"] .bronze { --hi: #ffd2a6; --mid: #f0a05c; --lo: #cf7843; }
+html[data-theme="dark"] .special { --hi: #ffd3e2; --mid: #ff94b8; --lo: #f0628f; }
+html[data-theme="dark"] .prize { --hi: #c9f0ef; --mid: #5cc6cd; --lo: #2fa7b0; }
+.awards .win em, .awards .win:not(.prize) > span { background: var(--bg); }
+.awards .win em { align-self: start; }
+.awards .win em [lang], .awards .win:not(.prize) > span > [lang] {
+  color: transparent; box-shadow: none;
+  background: linear-gradient(105deg, transparent 47%, var(--glint, transparent) 47% 53%, transparent 53%) 100% 0 / 400% 100% no-repeat, linear-gradient(var(--hi) 46%, var(--mid) 46% 66%, var(--lo) 66%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.gold { --glint: #fff; }
+.awards .gold [lang] { animation: glint 7s steps(28) infinite; }
+@keyframes glint { 0%, 82% { background-position: 100% 0, 0 0; } 100% { background-position: 0 0, 0 0; } }
+@media (forced-colors: active) { .awards .win [lang] { color: CanvasText !important; background: none !important; } }
+
+/* 沒得獎的收在這裡 */
+.rest { border: 0; }
+.rest summary { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0 0 27px; align-items: center; color: var(--soft); }
+.rest .toggle { --box: var(--line); grid-column: 2; }
+.rest summary b { font-weight: 400; }
+.rest .awards { padding-top: 10px; }
+
+/* ---------- 技能、證照 ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 12px 14px; padding: 6px 2px; }
+.chips li { padding: 0 9px; line-height: 1.55; box-shadow: 0 -2px var(--a), 0 2px var(--a), -2px 0 var(--a), 2px 0 var(--a); }
+.skills dt { padding-top: 5px; }
 
 .certs div { grid-template-columns: minmax(0, 1fr) auto; }
 .certs dd + dd { color: var(--soft); }
 
-footer { margin-top: 24px; padding: 18px 0 64px; border-top: 1px solid var(--line); color: var(--soft); }
+/* 每一區標題右邊的貓，坐在線上。不要哪一隻就刪掉 index.html 裡那一行 <div class="perch">...</div> */
+.perch { position: relative; height: 0; }
+.pet, .runner { border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pet { position: absolute; right: 0; bottom: -1px; width: 100px; height: 78px; }
+.pet::before { content: ""; position: absolute; inset: 0; background: 0 0 / 200px 78px no-repeat; image-rendering: pixelated; animation: pet 1.8s steps(2) infinite; }
+@keyframes pet { to { background-position: -200px 0; } }
+.pet-1::before { background-image: url(images/pet-1.png?v=cfeb3f47); }
+.pet-2::before { background-image: url(images/pet-2.png?v=c7cbeaf1); }
+.pet-3::before { background-image: url(images/pet-3.png?v=8b99ffd6); animation-duration: .5s; }
+.pet-4::before { background-image: url(images/pet-4.png?v=e3d5e7b3); animation-duration: 2.4s; }
+@media (max-width: 372px) { html[data-lang="en"] .pet-4 { display: none; } }   /* 太窄時 Certificates 會撞到貓 */
+/* 點小貓：跳一下、冒小東西、講一句話（cats.js） */
+.pet.hop::before { translate: 0 0; animation-name: pet, hop; animation-duration: .25s, .45s; animation-timing-function: steps(2), steps(1); animation-iteration-count: infinite, 1; }
+@keyframes hop { 0% { translate: 0 -8px; } 20% { translate: 0 -18px; } 45% { translate: 0 -12px; } 60% { translate: 0 0; } 72% { translate: 0 -6px; } 86%, 100% { translate: 0 0; } }
+.say { position: absolute; z-index: 5; width: max-content; padding: 1px 9px; background: var(--ink); color: var(--bg); line-height: 1.5; white-space: nowrap; pointer-events: none; box-shadow: 0 -2px var(--ink), 0 2px var(--ink), -2px 0 var(--ink), 2px 0 var(--ink); animation: say .2s steps(3); }
+.say::after { content: ""; position: absolute; left: calc(var(--tip) - 5px); top: calc(100% + 2px); width: 10px; height: 6px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%); }
+@keyframes say { from { opacity: 0; translate: 0 8px; } }
+.bit { position: absolute; z-index: 4; width: 22px; height: 22px; background: url(images/bits.png?v=d2b5220a) 0 0 / 132px 22px no-repeat; image-rendering: pixelated; pointer-events: none; animation: bit 1.1s steps(5) both; }
+@keyframes bit { 0% { translate: 0 0; } 18% { translate: calc(var(--x) * .42) calc(var(--y) - 6px); } 40% { translate: calc(var(--x) * .74) var(--y); } 75% { opacity: 1; } 100% { opacity: 0; translate: var(--x) calc(var(--y) + 40px); } }
+@media (hover: hover) { .pet:hover::before { translate: 0 -4px; } }
+/* 滑鼠移到四個按鈕上，貓會從後面探頭 */
+@media (hover: hover) {
+  .jump a::after { content: ""; position: absolute; left: calc(50% - 34px); bottom: 100%; width: 68px; height: 36px; background: url(images/peek.png?v=ff70f005) 0 36px / 68px 36px no-repeat; image-rendering: pixelated; pointer-events: none; transition: background-position .25s steps(6); }
+  .jump a:hover::after, .jump a:focus-visible::after { background-position: 0 0; }
+}
+
+/* 頁尾睡覺的貓，點牠會回到最上面 */
+footer { position: relative; margin-top: 142px; padding: 18px 0 64px; border-top: 1px solid var(--line); color: var(--soft); }
+
+.nap { position: absolute; right: 0; bottom: calc(100% - 3px); width: 168px; height: 108px; background: url(images/nap.png?v=131a84bf) 0 0 / 336px 108px no-repeat; image-rendering: pixelated; animation: nap 3.2s steps(2) infinite; }
+@keyframes nap { to { background-position: -336px 0; } }
+.nap.hop { background-image: url(images/nap-awake.png?v=6fb2d63a); background-size: 168px 108px; animation: hop .45s steps(1); }
+.nap.hop::before, .nap.hop::after { visibility: hidden; }
+.nap::before, .nap::after { content: "z"; position: absolute; left: 4px; top: 0; color: var(--soft); opacity: 0; animation: zzz 4.8s steps(8) infinite; }
+.nap::after { animation-delay: 1.6s; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(6px, 12px); } 20% { opacity: 1; } 60%, 100% { opacity: 0; transform: translate(-18px, -30px); } }
+
+/* 字的後面墊一塊底色，雪花不會貼在字旁邊看起來像標點 */
+.rows [lang], .rows dd > a, summary [lang], .inside [lang], .awards [lang], .awards time { background: var(--paper, var(--bg)); box-shadow: 9px 0 var(--paper, var(--bg)), -9px 0 var(--paper, var(--bg)); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.toggle, .chips { --paper: transparent; }
+.toggle, .chips li { background: var(--bg); }
 
 /* ---------- 下雪（snow.js） ---------- */
 #snow { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 .pile { position: absolute; z-index: 1; height: 18px; pointer-events: none; image-rendering: pixelated; }
 h1, h2, .jump a { position: relative; }   /* 積雪要貼在它們的上緣 */
-@media print { #snow, .pile, .led { display: none; } }
+.banner { cursor: pointer; }
+.banner.shake::before { animation: shake .42s steps(1); }   /* 點貓咪，帽子會抖一下 */
+@keyframes shake { 0%, 40% { transform: translateX(-3px); } 20%, 60% { transform: translate(3px, -3px); } 80% { transform: translateX(-3px); } }
+.dust { position: absolute; z-index: 3; pointer-events: none; image-rendering: pixelated; }
+@media print { #snow, .pile, .led, .perch, .nap { display: none; } }
 
 /* ---------- 跑馬燈（led.js） ---------- */
 .led { position: relative; display: grid; place-items: center; width: 100%; height: 57px; background: #0f0b11; }
 .led canvas { image-rendering: pixelated; }   /* 縮放 125% 時才不會糊 */
-h1 + .led { margin-top: 32px; }
+.track { z-index: 2; margin-top: 76px; }   /* 上面留位置給跑來跑去的貓 */
+/* 在跑馬燈上跑的貓：跑到右邊坐一下，再跑回左邊坐一下。不要牠就把 index.html 裡 <div class="perch track"> 裡面的 <button> 刪掉，上一行改成 32px */
+.runner { --lap: 20s; position: absolute; left: 0; bottom: -4px; width: 88px; height: 60px; animation: patrol var(--lap) steps(1) infinite; }
+.runner::before, .runner::after { content: ""; position: absolute; inset: 0; image-rendering: pixelated; }
+.runner::before { background: url(images/run.png?v=93299c26) 0 0 / 528px 60px no-repeat; animation: gallop .48s steps(6) infinite, awake var(--lap) steps(1) infinite; }
+.runner::after { background: url(images/sit.png?v=c05a6862) 0 0 / 176px 60px no-repeat; animation: rest 2.4s steps(1) infinite, asleep var(--lap) steps(1) infinite; }
+@keyframes patrol {
+  0% { transform: none; animation-timing-function: steps(116); }
+  18% { transform: translateX(calc(100cqw - 100%)); }
+  50% { transform: translateX(calc(100cqw - 100%)) scaleX(-1); animation-timing-function: steps(116); }
+  68%, 100% { transform: translateX(0) scaleX(-1); }
+}
+@keyframes gallop { to { background-position: -528px 0; } }
+@keyframes rest { 0% { background-position: 0 0; } 82%, 100% { background-position: -88px 0; } }
+@keyframes awake { 0%, 50% { opacity: 1; } 18%, 68%, 100% { opacity: 0; } }
+@keyframes asleep { 0%, 50% { opacity: 0; } 18%, 68%, 100% { opacity: 1; } }
+.track:has(+ [aria-pressed="true"]) .runner, .track:has(+ [aria-pressed="true"]) .runner::before, .track:has(+ [aria-pressed="true"]) .runner::after { animation-play-state: paused; }
+/* 點牠：停下來坐著，跳一下，再繼續跑 */
+.runner.hop, .runner.hop::before { animation-play-state: paused; }
+.runner.hop::before { opacity: 0 !important; }
+.runner.hop::after { opacity: 1 !important; animation: rest 2.4s steps(1) infinite, asleep var(--lap) steps(1) infinite, hop .45s steps(1); animation-play-state: paused, paused, running; }
 .led + .rows { margin-top: 14px; }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 560px) {
   .bar { padding: 26px 0 18px; }
   .banner { background-image: url(images/cat-mobile.png?v=908d9cb9); background-size: 520px 205px; }
+  .lids { background-image: url(images/cat-mobile-blink.png?v=3ca87625); background-size: 520px 205px; }
   .lead { margin-top: 26px; }
+  #projects summary { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 16px; }
+  summary .pic { --w: 96px; }
+  #projects .toggle { grid-column: 2; grid-row: 2; justify-self: start; }
+  summary .short { grid-column: 1 / 3; margin-top: 4px; }
+  .skills div { grid-template-columns: minmax(0, 1fr) !important; gap: 4px; }
   .led { height: 40px; }
+  .track { margin-top: 72px; }
+  .runner { --lap: 12s; }   /* 手機比較窄，跑一趟的時間短一點 */
   .jump { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }   /* 留位置給下排的積雪 */
   .rows div { grid-template-columns: 5.5em minmax(0, 1fr); }
   header .rows div { grid-template-columns: 4em minmax(0, 1fr); }
-  .awards li { gap: 14px; }
+  .year { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .awards em { max-width: 6.8em; word-break: keep-all; }
-  .awards .win em { min-width: 4.2em; padding-inline: 8px; }
+  html[data-lang="en"] .awards em, .awards em:has(.nb) { grid-column: 2; max-width: none; text-align: left; }   /* 太長的名次放到名稱下面 */
   .certs div { grid-template-columns: minmax(0, 1fr) auto; }
   html[data-lang="en"] .rows:not(.certs) div { grid-template-columns: 6.4em minmax(0, 1fr); }
-  html[data-lang="en"] .awards li { display: block; }
-  html[data-lang="en"] .awards em { display: block; width: fit-content; max-width: none; text-align: left; }
-  html[data-lang="en"] .awards .win em { min-width: 0; margin-top: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .banner::after { transition: none; }
+  .runner, .runner::before, .runner::after, .runner.hop::after, .pet.hop::before, .say, .nap, .nap.hop, .nap::before, .nap::after { animation: none; }
+  .runner::before { opacity: 0; }   /* 不要動畫的人看到牠坐著 */
+  .pet::before, .awards .gold [lang], summary .pic, .lids, .banner.shake::before, details[open] > :not(summary) { animation: none; }
 }
 
 /* ---------- 聖誕帽 ----------
