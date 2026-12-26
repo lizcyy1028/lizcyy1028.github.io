@@ -165,13 +165,20 @@ footer { margin-top: 24px; padding: 18px 0 64px; border-top: 1px solid var(--lin
 #snow { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 .pile { position: absolute; z-index: 1; height: 18px; pointer-events: none; image-rendering: pixelated; }
 h1, h2, .jump a { position: relative; }   /* 積雪要貼在它們的上緣 */
-@media print { #snow, .pile { display: none; } }
+@media print { #snow, .pile, .led { display: none; } }
+
+/* ---------- 跑馬燈（led.js） ---------- */
+.led { position: relative; display: grid; place-items: center; width: 100%; height: 57px; background: #0f0b11; }
+.led canvas { image-rendering: pixelated; }   /* 縮放 125% 時才不會糊 */
+h1 + .led { margin-top: 32px; }
+.led + .rows { margin-top: 14px; }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 560px) {
   .bar { padding: 26px 0 18px; }
   .banner { background-image: url(images/cat-mobile.png); background-size: 520px 205px; }
   .lead { margin-top: 26px; }
+  .led { height: 40px; }
   .jump { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }   /* 留位置給下排的積雪 */
   .rows div { grid-template-columns: 5.5em minmax(0, 1fr); }
   header .rows div { grid-template-columns: 4em minmax(0, 1fr); }
@@ -187,4 +194,23 @@ h1, h2, .jump a { position: relative; }   /* 積雪要貼在它們的上緣 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .banner::after { transition: none; }
+}
+
+/* ---------- 聖誕帽 ----------
+   帽沿跟貓咪的頭一樣寬，戴在照片上緣。不戴了，把這一段到檔案最後都刪掉就好 */
+.bar { padding: 36px 0 0; }
+.cat {
+  --dot: min(3px, (100cqw + 12px) / 187);        /* 帽子的一點有多大，跟積雪一樣是 3px；整頂寬 187 點 */
+  margin-top: calc(72 * var(--dot) - 58px);      /* 上面留位置給帽子 */
+}
+.banner::before {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  top: calc(-72 * var(--dot)); left: max(0px, 50% - 18px - 84 * var(--dot));   /* 貓咪的頭在照片中間偏左 18px */
+  width: calc(187 * var(--dot)); height: calc(95 * var(--dot));
+  background: url(images/santa-hat.png) 0 0 / 100% 100%;
+}
+@media (max-width: 560px) {   /* 手機的照片裡只有貓臉，帽子就跟照片一樣寬 */
+  .bar { padding: 10px 0 0; }
+  .cat { --dot: calc(min(100cqw + 8px, 470px) / 187); margin-top: max(72 * var(--dot) - 36px, 112px); }   /* 至少 112px，帽尖才不會碰到語言按鈕 */
+  .banner::before { left: max(0px, 50% - 221px); }
 }

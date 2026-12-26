@@ -1,4 +1,4 @@
-// 下雪：背景的雪花，加上慢慢積在貓咪、大字、按鈕和標題上的雪。
+// 下雪：背景的雪花，加上慢慢積在貓咪、大字、跑馬燈、按鈕和標題上的雪。
 // 不想要的時候，把 index.html 最後面那行 <script src="snow.js"></script> 刪掉就好。
 (() => {
   const root = document.documentElement;
@@ -113,7 +113,7 @@
     piles.forEach(paint);
   }
 
-  document.querySelectorAll('.banner, .jump a, h2').forEach(el => addPile(el, { left: 0, width: '100%', bottom: 'calc(100% - 3px)' }));
+  document.querySelectorAll('.banner, .led, .jump a, h2').forEach(el => addPile(el, { left: 0, width: '100%', bottom: 'calc(100% - 3px)' }));
   // 大字 lizcyy 每一筆的上緣，單位是字的大小：[左, 右, 上]。改了大字，這裡也要跟著改
   [[.061, .188, .182], [.31, .437, .182], [.549, 1.03, .353], [1.21, 1.514, .353],
    [1.696, 1.823, .353], [2.05, 2.177, .353], [2.299, 2.426, .353], [2.653, 2.779, .353]].forEach(([a, b, y]) =>
