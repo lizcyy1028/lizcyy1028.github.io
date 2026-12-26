@@ -72,12 +72,14 @@
 
   const SPEED = 40;   // 一秒往左跑幾顆燈，數字越大越快
   const ROWS = 17;    // 看板有幾排燈，一個中文字高 11 顆
-  const FONT = '12px "Cubic 11 Page", "Cubic 11", monospace';
+  const SMALL = '12px "Cubic 11 Page", "Cubic 11", monospace', FULL = '12px "Cubic 11", monospace';   // 小字型只裝網頁用到的字，完整字型什麼字都有
   const PANEL = '15 11 17', OFF = '#241d29';
   const TEXT = '#f3e6cc', LABELS = ['#f7c234', '#ee5a35', '#2fa7b0', '#cfd3da', '#ee8524'];   // 內容的顏色、標籤輪流用的顏色
 
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');   // 系統設了「減少動態效果」的人，看到的是不會動的看板
+
+  let font = SMALL;
 
   // 標籤（有寫才有）、內容
   const parts = lines => lines.flatMap((line, i) => {
@@ -91,7 +93,7 @@
   function strip(parts) {
     const ruler = document.createElement('canvas').getContext('2d'), pieces = [];
     let end = 0;
-    ruler.font = FONT;
+    ruler.font = font;
     parts.forEach(p => {
       const size = ruler.measureText(p.text);
       p.x = end;
@@ -107,7 +109,7 @@
     const parts = all.filter(p => p.x < from + width && p.x + p.w > from);   // 只畫落在這一段裡的
     canvas.width = width;
     canvas.height = ROWS;
-    g.font = FONT;
+    g.font = font;
     parts.forEach(p => g.fillText(p.text, p.x - from + p.shift, 12));
     const img = g.getImageData(0, 0, width, ROWS), d = img.data;
     parts.forEach(p => {
@@ -189,14 +191,23 @@
     id = requestAnimationFrame(tick);
   }
 
+  // 用到小字型沒有的字時，瀏覽器會去下載完整字型。等它下載好、整條換成完整字型再跑，不然會先跑出看不懂的字
+  const full = [...document.fonts].find(f => f.family.replace(/["']/g, '') === 'Cubic 11');
+  let waiting = false, failed = false;
   function write() {
-    signs.forEach(s => { s.strip = strip(parts(LINES)); s.at %= s.strip.width; draw(s); });
+    const next = strip(parts(LINES));
+    if (font === SMALL && full && full.status !== 'unloaded' && !failed) {
+      if (!waiting) document.fonts.load(FULL).then(() => { font = FULL; }, () => { failed = true; }).then(() => { waiting = false; write(); });
+      waiting = true;
+      return;
+    }
+    signs.forEach(s => { s.strip = next; s.at %= next.width; draw(s); });
     wake();
   }
 
   const seen = new IntersectionObserver(list => { list.forEach(e => { signs.find(s => s.el === e.target).seen = e.isIntersecting; }); wake(); });
   signs.forEach(s => { fit(s); seen.observe(s.el); });
-  document.fonts.load(FONT.replace('"Cubic 11", ', '')).then(write, write);
+  document.fonts.load('12px "Cubic 11 Page"').then(write, write);
   document.fonts.addEventListener('loadingdone', write);   // 之後才載入的字型，再畫一次
   new MutationObserver(() => { signs.forEach(s => { s.at = 0; }); write(); }).observe(root, { attributeFilter: ['data-lang'] });
   calm.addEventListener('change', wake);

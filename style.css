@@ -37,12 +37,12 @@ html[data-lang="zh"] [lang="en"] { display: none; }
 /* ---------- 基本 ---------- */
 /* 內文是俐方體 11 號。page 檔只裝這一頁用到的字，開得快；
    之後新增的字如果不在裡面，瀏覽器會自動再抓完整的檔 */
-@font-face { font-family: "Cubic 11 Page"; src: url(fonts/cubic-11-page.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Cubic 11"; src: url(fonts/cubic-11.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cubic 11 Page"; src: url(fonts/cubic-11-page.woff2?v=e9e9ac8e) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cubic 11"; src: url(fonts/cubic-11.woff2?v=d28e9284) format("woff2"); font-display: swap; }
 /* 大字 lizcyy 是 Pixelify Sans */
-@font-face { font-family: "Pixelify Word"; src: url(fonts/pixelify-sans.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Pixelify Word"; src: url(fonts/pixelify-sans.woff2?v=68e6c9ea) format("woff2"); font-display: block; }
 /* 照片來源的小字是縫合像素字體 8px，只裝那一行用到的字 */
-@font-face { font-family: "Fusion Pixel 8"; src: url(fonts/fusion-pixel-8.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Fusion Pixel 8"; src: url(fonts/fusion-pixel-8.woff2?v=c80591c5) format("woff2"); font-display: swap; }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
@@ -78,12 +78,12 @@ header { padding-bottom: 48px; }
 #lang { text-align: right; }
 
 /* 最上面的貓：一個圖點剛好是一個像素，所以不縮放，只裁切 */
-.banner { position: relative; height: 205px; background: url(images/cat.png) center / 660px 205px no-repeat; image-rendering: pixelated; }
+.banner { position: relative; height: 205px; background: url(images/cat.png?v=fd5ab831) center / 660px 205px no-repeat; image-rendering: pixelated; }
 /* 滑鼠移上去，像素圖變回真實照片 */
 @media (hover: hover) and (min-width: 561px) {
   .banner::after {
     content: ""; position: absolute; inset: 0;
-    background: url(images/cat-photo.jpg) center / 660px 205px no-repeat; image-rendering: auto;
+    background: url(images/cat-photo.jpg?v=4d9d61c3) center / 660px 205px no-repeat; image-rendering: auto;
     opacity: 0; transition: opacity .35s;
   }
   .banner:hover::after { opacity: 1; }
@@ -176,7 +176,7 @@ h1 + .led { margin-top: 32px; }
 /* ---------- 手機 ---------- */
 @media (max-width: 560px) {
   .bar { padding: 26px 0 18px; }
-  .banner { background-image: url(images/cat-mobile.png); background-size: 520px 205px; }
+  .banner { background-image: url(images/cat-mobile.png?v=908d9cb9); background-size: 520px 205px; }
   .lead { margin-top: 26px; }
   .led { height: 40px; }
   .jump { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }   /* 留位置給下排的積雪 */
@@ -207,7 +207,7 @@ h1 + .led { margin-top: 32px; }
   content: ""; position: absolute; z-index: 2; pointer-events: none;
   top: calc(-72 * var(--dot)); left: max(0px, 50% - 18px - 84 * var(--dot));   /* 貓咪的頭在照片中間偏左 18px */
   width: calc(187 * var(--dot)); height: calc(95 * var(--dot));
-  background: url(images/santa-hat.png) 0 0 / 100% 100%;
+  background: url(images/santa-hat.png?v=e959630e) 0 0 / 100% 100%;
 }
 @media (max-width: 560px) {   /* 手機的照片裡只有貓臉，帽子就跟照片一樣寬 */
   .bar { padding: 10px 0 0; }

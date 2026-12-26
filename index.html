@@ -16,7 +16,7 @@
       d.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=46cb0835">
 </head>
 <body>
   <div class="page">
@@ -37,7 +37,7 @@
     <dl class="rows">
       <div><dt>Email</dt><dd><a href="mailto:shhsshhs135@gmail.com">shhsshhs135@gmail.com</a></dd></div>
       <div><dt><span lang="zh-Hant">連結</span><span lang="en">Links</span></dt><dd><a href="https://github.com/lizcyy1028">GitHub</a><a href="https://www.instagram.com/lizcyy.__/">Instagram</a></dd></div>
-      <div><dt><span lang="zh-Hant">學校</span><span lang="en">School</span></dt><dd><span lang="zh-Hant">國立雲林科技大學 <span class="nb">資訊管理系</span><span class="nb">（人工智慧技優專班）</span></span><span lang="en">National Yunlin University of Science and Technology, Information Management (AI Talent Program)</span></dd></div>
+      <div><dt><span lang="zh-Hant">學校</span><span lang="en">School</span></dt><dd><span lang="zh-Hant">國立雲林科技大學 <span class="nb">資訊管理系</span><wbr><span class="nb">（人工智慧技優專班）</span></span><span lang="en">National Yunlin University of Science and Technology, Information Management (AI Talent Program)</span></dd></div>
       <div><dt><span lang="zh-Hant">地區</span><span lang="en">Based in</span></dt><dd><span lang="zh-Hant">高雄、雲林</span><span lang="en">Kaohsiung and Yunlin</span></dd></div>
       <div><dt><span lang="zh-Hant">星座</span><span lang="en">Zodiac</span></dt><dd><span lang="zh-Hant">天蠍座</span><span lang="en">Scorpio</span></dd></div>
       <div><dt>MBTI</dt><dd>ISFP</dd></div>
@@ -60,7 +60,7 @@
       </summary>
       <div class="inside">
         <p><span lang="zh-Hant">ESP32 收感測訊號，Raspberry Pi 5 加上 Hailo-8 加速晶片在現場直接推論，再由 LLM 寫出維修建議。</span><span lang="en">An ESP32 collects the sensor signals, a Raspberry Pi 5 with a Hailo-8 accelerator runs the models on the spot, and an LLM writes the maintenance advice.</span></p>
-        <figure><a href="images/bench.jpg"><img src="images/bench.jpg" width="1706" height="960" alt="四顆貼著 A 到 D 標籤的馬達測試台"></a></figure>
+        <figure><a href="images/bench.jpg"><img src="images/bench.jpg?v=de01b019" width="1706" height="960" alt="四顆貼著 A 到 D 標籤的馬達測試台"></a></figure>
       </div>
     </details>
     <details>
@@ -72,7 +72,7 @@
       <div class="inside">
         <p><span lang="zh-Hant">用 CMAQ 的數據做時間序列分析，往後預測 72 小時。原本讓模型學偏差值（bias），後來改成直接學觀測值（obs），解決了活化函數碰到負值的問題，預測也更準。</span><span lang="en">Time-series work on CMAQ data, predicting 72 hours ahead. The model first learned the bias; I switched it to learn the observed value directly, which fixed the trouble the activation function had with negative values and made the forecast more accurate.</span></p>
         <figure>
-          <a href="images/pm25-72h.png"><img class="plot" src="images/pm25-72h.png" width="809" height="291" alt="第 72 小時的 PM2.5 預測值與實際值折線圖"></a>
+          <a href="images/pm25-72h.png"><img class="plot" src="images/pm25-72h.png?v=0bec5d2d" width="809" height="291" alt="第 72 小時的 PM2.5 預測值與實際值折線圖"></a>
           <figcaption><span lang="zh-Hant">第 72 小時的預測值（黃）和實際值（紫），前 500 筆樣本。</span><span lang="en">Prediction (yellow) and truth (purple) at hour 72, first 500 samples.</span></figcaption>
         </figure>
       </div>
@@ -86,7 +86,7 @@
       <div class="inside">
         <p><span lang="zh-Hant">測試台的類比前端。四顆馬達、每顆六路訊號，用三顆 74HCT4052 把 24 路切成 6 路，經 OPA4350 緩衝後進 AD7606，再由 ESP32-S3 讀取。包含電路設計、板子佈局和焊接。</span><span lang="en">The analog side of the bench. Four motors with six signals each: three 74HCT4052 multiplexers bring 24 channels down to six, OPA4350 op-amps buffer them into an AD7606, and an ESP32-S3 reads the result. Covers circuit design, board layout and soldering.</span></p>
         <figure>
-          <a href="images/circuit.jpg"><img class="plot" src="images/circuit.jpg" width="1284" height="816" alt="四顆馬達的訊號擷取電路圖"></a>
+          <a href="images/circuit.jpg"><img class="plot" src="images/circuit.jpg?v=5215b954" width="1284" height="816" alt="四顆馬達的訊號擷取電路圖"></a>
           <figcaption><span lang="zh-Hant">左起：AD7606 與 ESP32-S3、四組馬達接頭、多工器、運算放大器。</span><span lang="en">Left to right: AD7606 and ESP32-S3, motor connectors, multiplexers, op-amps.</span></figcaption>
         </figure>
       </div>
@@ -160,8 +160,8 @@
   </footer>
   </div>
 
-  <script src="script.js"></script>
-  <script src="snow.js"></script>
-  <script src="led.js"></script>
+  <script src="script.js?v=972dd05a"></script>
+  <script src="snow.js?v=6c16364c"></script>
+  <script src="led.js?v=c40a93ad"></script>
 </body>
 </html>
